@@ -110,89 +110,108 @@ const TestimonialsList = (props) => {
 
     return (
         <>
-            <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
-                <CRow className=''>
-                    <CCol xs="12" sm="12" md="12" lg="12">
-                        <CCard style={{ borderRadius: "20px" }}>
-                            <CCardBody>
-                                <h4>Testimonials List</h4>
-                                <hr className="bgcolor" style={{ height: "1px", paddingTop: "0px", margin: "0px" }} />
-                                <CRow>
-                                    <CCol xs="12" sm="3" ms="3" lg="3">
-                                        <CFormGroup>
-                                            <CLabel>Select Category</CLabel><span className="red">*</span>
-                                            <Select
-                                                options={CategoryDropdowns}
-                                                onChange={(e) => onChangeCategorydropdown(e)} >
-                                            </Select>
-                                        </CFormGroup>
-                                    </CCol>
-                                </CRow>
-                                <CRow>
-                                    <CCol xs="12" sm="12" md="12" lg="12">
-                                        <div className="table-responsive  my-table">
-                                            <table className="table">
-                                                <thead>
-                                                    <tr>
-                                                        <th>#</th>
-                                                        <th>Category</th>
-                                                        <th>Name</th>
-                                                        <th>Description</th>
-                                                        <th>Thumbnail</th>
-                                                        <th>Video</th>
-                                                        <th>Edit</th>
-                                                        <th>Delete</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {TestimonialsList.map((List, index) => (
-                                                        <tr key={index}>
-                                                            <td>{index + 1}</td>
-                                                            <td>{List.category_name}</td>
-                                                            <td>{List.testim_name}</td>
-                                                            <td>{List.testim_description}</td>
-                                                            <td>
-                                                                <img className="playerProfilePic_home_tile "
-                                                                    src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + List.testim_thumbnail}
-                                                                    style={{ width: "50px", height: "50px", marginTop: "", float: "", paddingRight: "" }}
-                                                                />
-                                                            </td>
-                                                            <td>
-                                                                <video width="150" height="100" controls >
-                                                                    <source src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + List.testim_video_filename} type="video/mp4" />
-                                                                </video>
-                                                            </td>
-                                                            <td>
-                                                                <Link to={{
-                                                                    pathname: '/testim-setup',
-                                                                    pfid: {
-                                                                        pfid: List.testim_id
-                                                                    }
-                                                                }} className="btn btn-sm ">
-                                                                    <i className="fa fa-pencil" aria-hidden="true"></i>
-                                                                </Link>
-                                                            </td>
-                                                            <td>
-                                                                <DeleteModal delete_guid={List.testim_id}
-                                                                    name={List.category_name}
-                                                                    index={index}
-                                                                    apiname={"TestimonialsDelete"}
-                                                                    guidinput={"testim_id"}
-                                                                    changeDependency={Parentvaluetomodal}
-                                                                />
-                                                            </td>
-                                                        </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </CCol>
-                                </CRow>
-                            </CCardBody>
-                        </CCard>
-                    </CCol>
-                </CRow>
-            </div>
+            {
+                cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TESTIMONIAL_SETUP_LIST) ?
+                    <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
+                        <CRow className=''>
+                            <CCol xs="12" sm="12" md="12" lg="12">
+                                <CCard style={{ borderRadius: "20px" }}>
+                                    <CCardBody>
+                                        <h4>Testimonials List</h4>
+                                        <hr className="bgcolor" style={{ height: "1px", paddingTop: "0px", margin: "0px" }} />
+                                        <CRow>
+                                            <CCol xs="12" sm="3" ms="3" lg="3">
+                                                <CFormGroup>
+                                                    <CLabel>Select Category</CLabel><span className="red">*</span>
+                                                    <Select
+                                                        options={CategoryDropdowns}
+                                                        onChange={(e) => onChangeCategorydropdown(e)} >
+                                                    </Select>
+                                                </CFormGroup>
+                                            </CCol>
+                                        </CRow>
+                                        <CRow>
+                                            <CCol xs="12" sm="12" md="12" lg="12">
+                                                <div className="table-responsive  my-table">
+                                                    <table className="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Category</th>
+                                                                <th>Name</th>
+                                                                <th>Description</th>
+                                                                <th>Thumbnail</th>
+                                                                <th>Video</th>
+                                                                {
+                                                                    cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TESTIMONIAL_SETUP_EDIT) ?
+                                                                        <th>Edit</th>
+                                                                        : null}
+                                                                {
+                                                                    cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TESTIMONIAL_SETUP_DELETE) ?
+                                                                        <th>Delete</th>
+                                                                        : null}
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {TestimonialsList.map((List, index) => (
+                                                                <tr key={index}>
+                                                                    <td>{index + 1}</td>
+                                                                    <td>{List.category_name}</td>
+                                                                    <td>{List.testim_name}</td>
+                                                                    <td>{List.testim_description}</td>
+                                                                    <td>
+                                                                        <img className="playerProfilePic_home_tile "
+                                                                            src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + List.testim_thumbnail}
+                                                                            style={{ width: "50px", height: "50px", marginTop: "", float: "", paddingRight: "" }}
+                                                                        />
+                                                                    </td>
+                                                                    <td>
+                                                                        <video width="150" height="100" controls >
+                                                                            <source src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + List.testim_video_filename} type="video/mp4" />
+                                                                        </video>
+                                                                    </td>
+                                                                    {
+                                                                        cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TESTIMONIAL_SETUP_EDIT) ?
+                                                                            <td>
+                                                                                <Link to={{
+                                                                                    pathname: '/testim-setup',
+                                                                                    pfid: {
+                                                                                        pfid: List.testim_id
+                                                                                    }
+                                                                                }} className="btn btn-sm ">
+                                                                                    <i className="fa fa-pencil" aria-hidden="true"></i>
+                                                                                </Link>
+                                                                            </td>
+                                                                            : null}
+                                                                    {
+                                                                        cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TESTIMONIAL_SETUP_DELETE) ?
+                                                                            <td>
+                                                                                <DeleteModal delete_guid={List.testim_id}
+                                                                                    name={List.category_name}
+                                                                                    index={index}
+                                                                                    apiname={"TestimonialsDelete"}
+                                                                                    guidinput={"testim_id"}
+                                                                                    changeDependency={Parentvaluetomodal}
+                                                                                />
+                                                                            </td>
+                                                                            : null}
+
+
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </CCol>
+                                        </CRow>
+                                    </CCardBody>
+                                </CCard>
+                            </CCol>
+                        </CRow>
+                    </div>
+                    :
+                    <Notification />
+            }
         </>
     )
 }

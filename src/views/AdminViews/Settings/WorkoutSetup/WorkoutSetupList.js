@@ -118,115 +118,122 @@ const WorkoutSetupList = (props) => {
     }
     return (
         <>
-            <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
-                {/* <CRow>
+            {
+                cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_WORKOUT_SETUP_LIST) ?
+                    <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
+                        {/* <CRow>
                     <CCol xs="12" sm="12" md="12" lg="12">
                         <CCard style={{ borderRadius: "20px" }}>
                             <CCardBody> */}
 
 
-                <CRow className='overflow-hidden'>
-                    <CCol xs="12" sm="9" md="9" lg="9">
-                        <h4>Workout Setup List</h4>
-                    </CCol>
-                    <CCol xs="12" sm="3" md="3" lg="3" className="">
-                        <CFormGroup>
-                            <div class="inner-addon right-addon">
-                                <i class="fa fa-search"></i>
-                                <CInput type="text" style={{ borderRadius: "20px" }}
-                                    placeholder="Search Here..."
-                                    name="search_text"
-                                    value={search_text}
-                                    onChange={(e) => OnInputChangeSearch(e)}
-                                >
-                                </CInput>
-                            </div>
-                        </CFormGroup>
-                    </CCol>
-                </CRow>
-                <hr className="bgcolor" style={{ height: "1px",paddingTop:"0px",margin:"0px" }} />
+                        <CRow className='overflow-hidden'>
+                            <CCol xs="12" sm="9" md="9" lg="9">
+                                <h4>Workout Setup List</h4>
+                            </CCol>
+                            <CCol xs="12" sm="3" md="3" lg="3" className="">
+                                <CFormGroup>
+                                    <div class="inner-addon right-addon">
+                                        <i class="fa fa-search"></i>
+                                        <CInput type="text" style={{ borderRadius: "20px" }}
+                                            placeholder="Search Here..."
+                                            name="search_text"
+                                            value={search_text}
+                                            onChange={(e) => OnInputChangeSearch(e)}
+                                        >
+                                        </CInput>
+                                    </div>
+                                </CFormGroup>
+                            </CCol>
+                        </CRow>
+                        <hr className="bgcolor" style={{ height: "1px", paddingTop: "0px", margin: "0px" }} />
 
-                {WorkoutSetupList.map((List, index) => (
-                    <CRow className='overflow-hidden mt-1'>
-                        <CCol xs="12" sm="12" md="12" lg="12">
-                            <CCard style={{ borderRadius: "10px" }}>
-                                <CCardBody>
-                                    <CRow>
-                                        <CCol xs="12" sm="1" md="1" lg="1">
-                                            <img className="playerProfilePic_home_tile "
-                                                src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/WORKOUTS/" + List.wo_video_thumbnail_filename}
-                                                style={{ width: "70px", height: "50px", margin: "0px", padding: "0px" }}
-                                            />
-                                        </CCol>
-                                        <CCol xs="12" sm="4" md="4" lg="4">
-                                            <h5 style={{ color: "black", fontSize: "11px" }}>
-                                                {List.wo_name}
-                                            </h5>
-                                            <h6 style={{ color: "gray", fontSize: "11px" }}>
-                                                {List.wo_description}
-                                            </h6>
-                                        </CCol>
-                                        <CCol xs="12" sm="1" md="1" lg="1" style={{ textAlign: "center" }}>
-                                            <h6 style={{ color: "grey", fontSize: "11px" }}>Burn</h6>
-                                            <h6 style={{ color: "black", fontSize: "11px" }}>
-                                                {List.wo_calorie_burn_value} Kcal
-                                            </h6>
-                                        </CCol>
-                                        <CCol xs="12" sm="1" md="1" lg="1" style={{ textAlign: "center" }}>
-                                            <h6 style={{ color: "grey", fontSize: "11px" }}>Total Set</h6>
-                                            <h6 style={{ color: "black", fontSize: "11px" }}>
-                                                {List.wo_total_sets}
-                                            </h6>
-                                        </CCol>
-                                        <CCol xs="12" sm="2" md="2" lg="2" style={{ textAlign: "center" }}>
-                                            <h6 style={{ color: "grey", fontSize: "11px" }}>One Set Time</h6>
-                                            <h6 style={{ color: "black", fontSize: "11px" }}>
-                                                {List.wo_one_set_time_in_seconds} Sec
-                                            </h6>
-                                        </CCol>
-                                        <CCol xs="12" sm="1" md="1" lg="1" style={{ textAlign: "center" }}>
-                                            <h6 style={{ color: "grey", fontSize: "11px" }}>Interval</h6>
-                                            <h6 style={{ color: "black", fontSize: "11px" }}>
-                                                {List.wo_rest_interval_in_seconds} Sec
-                                            </h6>
-                                        </CCol>
-                                        <CCol xs="12" sm="2" md="2" lg="2">
-                                            <Link to={`workoutsetup-details?wo_id=${List.wo_id}`}
-                                                className="btn btn-sm" style={{ paddingLeft: "4px", textAlign: "center", backgroundColor: "#DCEDC8", color: "green", borderColor: "black" }}>
-                                                Details
-                                            </Link>
-
-                                            <Link to={{
-                                                pathname: '/workoutsetup',
-                                                pfid: {
-                                                    pfid: List.wo_id
-                                                }
-                                            }} className="btn btn-sm ml-1" style={{ paddingLeft: "2px", textAlign: "center", backgroundColor: "#BBDEFB", color: "blue", borderColor: "black" }}>
-                                                {/* <i className="fa fa-pencil" aria-hidden="true">
+                        {WorkoutSetupList.map((List, index) => (
+                            <CRow className='overflow-hidden mt-1'>
+                                <CCol xs="12" sm="12" md="12" lg="12">
+                                    <CCard style={{ borderRadius: "10px" }}>
+                                        <CCardBody>
+                                            <CRow>
+                                                <CCol xs="12" sm="1" md="1" lg="1">
+                                                    <img className="playerProfilePic_home_tile "
+                                                        src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/WORKOUTS/" + List.wo_video_thumbnail_filename}
+                                                        style={{ width: "70px", height: "50px", margin: "0px", padding: "0px" }}
+                                                    />
+                                                </CCol>
+                                                <CCol xs="12" sm="4" md="4" lg="4">
+                                                    <h5 style={{ color: "black", fontSize: "11px" }}>
+                                                        {List.wo_name}
+                                                    </h5>
+                                                    <h6 style={{ color: "gray", fontSize: "11px" }}>
+                                                        {List.wo_description}
+                                                    </h6>
+                                                </CCol>
+                                                <CCol xs="12" sm="1" md="1" lg="1" style={{ textAlign: "center" }}>
+                                                    <h6 style={{ color: "grey", fontSize: "11px" }}>Burn</h6>
+                                                    <h6 style={{ color: "black", fontSize: "11px" }}>
+                                                        {List.wo_calorie_burn_value} Kcal
+                                                    </h6>
+                                                </CCol>
+                                                <CCol xs="12" sm="1" md="1" lg="1" style={{ textAlign: "center" }}>
+                                                    <h6 style={{ color: "grey", fontSize: "11px" }}>Total Set</h6>
+                                                    <h6 style={{ color: "black", fontSize: "11px" }}>
+                                                        {List.wo_total_sets}
+                                                    </h6>
+                                                </CCol>
+                                                <CCol xs="12" sm="2" md="2" lg="2" style={{ textAlign: "center" }}>
+                                                    <h6 style={{ color: "grey", fontSize: "11px" }}>One Set Time</h6>
+                                                    <h6 style={{ color: "black", fontSize: "11px" }}>
+                                                        {List.wo_one_set_time_in_seconds} Sec
+                                                    </h6>
+                                                </CCol>
+                                                <CCol xs="12" sm="1" md="1" lg="1" style={{ textAlign: "center" }}>
+                                                    <h6 style={{ color: "grey", fontSize: "11px" }}>Interval</h6>
+                                                    <h6 style={{ color: "black", fontSize: "11px" }}>
+                                                        {List.wo_rest_interval_in_seconds} Sec
+                                                    </h6>
+                                                </CCol>
+                                                <CCol xs="12" sm="2" md="2" lg="2">
+                                                    <Link to={`workoutsetup-details?wo_id=${List.wo_id}`}
+                                                        className="btn btn-sm" style={{ paddingLeft: "4px", textAlign: "center", backgroundColor: "#DCEDC8", color: "green", borderColor: "black" }}>
+                                                        Details
+                                                    </Link>
+                                                    {
+                                                        cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_WORKOUT_SETUP_EDIT) ?
+                                                            <Link to={{
+                                                                pathname: '/workoutsetup',
+                                                                pfid: {
+                                                                    pfid: List.wo_id
+                                                                }
+                                                            }} className="btn btn-sm ml-1" style={{ paddingLeft: "2px", textAlign: "center", backgroundColor: "#BBDEFB", color: "blue", borderColor: "black" }}>
+                                                                {/* <i className="fa fa-pencil" aria-hidden="true">
                                                 </i> */} Edit
-                                            </Link>
+                                                            </Link>
+                                                            : null}
 
-                                            <button className="btn btn-sm ml-1"
-                                                onClick={() => WorkoutSetupDelete(index, List.wo_id)}
-                                                style={{ paddingLeft: "2px", textAlign: "center", backgroundColor: "#FFEBEE", color: "red", borderColor: "black" }}>
-                                                Delete
-                                            </button>
+                                                    {
+                                                        cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_WORKOUT_SETUP_DELETE) ?
+                                                            < button className="btn btn-sm ml-1"
+                                                                onClick={() => WorkoutSetupDelete(index, List.wo_id)}
+                                                                style={{ paddingLeft: "2px", textAlign: "center", backgroundColor: "#FFEBEE", color: "red", borderColor: "black" }}>
+                                                                Delete
+                                                            </button>
+                                                            : null}
 
-                                            {/* <DeleteModal delete_guid={List.wo_id}
+                                                    {/* <DeleteModal delete_guid={List.wo_id}
                                                 name={List.wo_name}
                                                 index={index}
                                                 apiname={"WorkoutSetupDelete"}
                                                 guidinput={"wo_id"}
                                                 changeDependency={Parentvaluetomodal}
                                             /> */}
-                                        </CCol>
-                                    </CRow>
-                                </CCardBody>
-                            </CCard>
-                        </CCol>
-                    </CRow>
-                ))}
-                {/* <CRow>
+                                                </CCol>
+                                            </CRow>
+                                        </CCardBody>
+                                    </CCard>
+                                </CCol>
+                            </CRow>
+                        ))}
+                        {/* <CRow>
                                     <CCol xs="12" sm="12" md="12" lg="12">
                                         <div className=" my-table table-responsive width100 mt-1">
                                             <table className="table table-bordered-less table-sm width100">
@@ -288,11 +295,14 @@ const WorkoutSetupList = (props) => {
                                         </div>
                                     </CCol>
                                 </CRow> */}
-                {/* </CCardBody>
+                        {/* </CCardBody>
                         </CCard>
                     </CCol>
                 </CRow> */}
-            </div>
+                    </div >
+                    :
+                    <Notification />
+            }
         </>
     )
 }

@@ -179,7 +179,7 @@ const TransferSetup = React.lazy(() => import('./views/AdminViews/Settings/Trans
 const TestimonialsAdd = React.lazy(() => import('./views/AdminViews/Settings/Testimonials/TestimonialsAdd'));
 const TestimonialsList = React.lazy(() => import('./views/AdminViews/Settings/Testimonials/TestimonialsList'));
 
-
+const MemberTransHisList = React.lazy(() => import('./views/AdminViews/Member/MemTransferHistoryList'));
 
 
 const AppRoute = ({ component: Component, layout: Layout, ...rest }) => {
@@ -352,6 +352,9 @@ const App = () => {
 
           <AppRoute exact path='/testim-setup' name='TestimonialsAdd' layout={TheLayoutAdmin} component={TestimonialsAdd} />
           <AppRoute exact path='/testim-list' name='TestimonialsList' layout={TheLayoutAdmin} component={TestimonialsList} />
+
+          <AppRoute exact path='/mem-trans-history' name='MemberTransHisList' layout={TheLayoutAdmin} component={MemberTransHisList} />
+
           {/* PmapG */}
           <Route exact path="/adminlogin" name="Login Page" render={props => <AdminLogin {...props} />} />
           <Route exact path="/" name="Login Page" render={props => <AdminLogin {...props} />} />

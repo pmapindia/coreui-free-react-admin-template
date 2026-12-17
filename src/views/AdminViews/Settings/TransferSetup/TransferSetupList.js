@@ -65,80 +65,99 @@ const TransferSetupList = (props) => {
     }
     return (
         <>
-            <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
-                <CRow>
-                    <CCol xs="12" sm="12" md="12" lg="12">
-                        <CCard style={{ borderRadius: "20px" }}>
-                            <CCardBody>
-                                <CRow>
-                                    <CCol xs="12" sm="10" md="10" lg="10">
-                                        <h4>Transfer Setup List</h4>
-                                    </CCol>
-                                    {TransferSetupList.length > 0 ? null :
-                                        <CCol xs="12" sm="2" md="2" lg="2">
-                                            <Link to={`/trans-setup`} className="btn btn-sm bgcolor white width100">Add New Setup</Link>
-                                        </CCol>
-                                    }
-                                </CRow>
-                                <hr className="bgcolor" style={{ height: "2px" }} />
-                                <CRow>
-                                    <CCol xs="12" sm="12" md="12" lg="12">
-                                        <div className="table-responsive  my-table">
-                                            <table className="table">
-                                                <thead>
-                                                    <tr>
-                                                        <th>#</th>
-                                                        <th>Transfer Setup Amount</th>
-                                                        <th>Created By</th>
-                                                        <th>Created At</th>
-                                                        <th>Updated By</th>
-                                                        <th>Updated At</th>
-                                                        <th>Edit</th>
-                                                        <th>Delete</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {TransferSetupList.map((List, index) => (
-                                                        <tr key={index}>
-                                                            <td>{index + 1}</td>
-                                                            <td>{List.transfer_setup_amount}</td>
-                                                            <td>{List.created_name}</td>
-                                                            <td>{List.transfer_setup_created_at !== null ? List.transfer_setup_created_at.substring(0, 10).split('-').reverse().join('-') : List.transfer_setup_created_at}</td>
-                                                            <td>{List.updated_name}</td>
-                                                            <td>{List.transfer_setup_updated_at !== null ? List.transfer_setup_updated_at.substring(0, 10).split('-').reverse().join('-') : List.transfer_setup_updated_at}</td>
-                                                            <td>
-                                                                <Link to={{
-                                                                    pathname: '/trans-setup',
-                                                                    pfid: {
-                                                                        pfid: List.transfer_setup_id
-                                                                    }
-                                                                }} className="btn" style={{ paddingLeft: "2px" }}>
-                                                                    <i className="fa fa-pencil" aria-hidden="true">
-                                                                    </i>
-                                                                </Link>
-                                                            </td>
-                                                            <td>
-                                                                <DeleteModal delete_guid={List.transfer_setup_id}
-                                                                    name={List.transfer_setup_amount}
-                                                                    index={index}
-                                                                    apiname={"SettingsTransferSetupDelete"}
-                                                                    guidinput={"transfer_setup_id"}
-                                                                    changeDependency={Parentvaluetomodal}
-                                                                />
-                                                            </td>
-                                                        </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </CCol>
-                                </CRow>
-                            </CCardBody>
-                        </CCard>
-                    </CCol>
-                </CRow>
-            </div>
+            {
+                cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TRANSFER_SETUP_LIST) ?
+                    <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
+                        <CRow>
+                            <CCol xs="12" sm="12" md="12" lg="12">
+                                <CCard style={{ borderRadius: "20px" }}>
+                                    <CCardBody>
+                                        <CRow>
+                                            <CCol xs="12" sm="10" md="10" lg="10">
+                                                <h4>Transfer Setup List</h4>
+                                            </CCol>
+                                            {TransferSetupList.length > 0 ? null :
+                                                <CCol xs="12" sm="2" md="2" lg="2">
+                                                    <Link to={`/trans-setup`} className="btn btn-sm bgcolor white width100">Add New Setup</Link>
+                                                </CCol>
+                                            }
+                                        </CRow>
+                                        <hr className="bgcolor" style={{ height: "2px" }} />
+                                        <CRow>
+                                            <CCol xs="12" sm="12" md="12" lg="12">
+                                                <div className="table-responsive  my-table">
+                                                    <table className="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Transfer Setup Amount</th>
+                                                                <th>Created By</th>
+                                                                <th>Created At</th>
+                                                                <th>Updated By</th>
+                                                                <th>Updated At</th>
+                                                                {
+                                                                    cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TRANSFER_SETUP_EDIT) ?
+                                                                        <th>Edit</th>
+                                                                        : null}
+                                                                {
+                                                                    cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TRANSFER_SETUP_DELETE) ?
+                                                                        <th>Delete</th>
+                                                                        : null}
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {TransferSetupList.map((List, index) => (
+                                                                <tr key={index}>
+                                                                    <td>{index + 1}</td>
+                                                                    <td>{List.transfer_setup_amount}</td>
+                                                                    <td>{List.created_name}</td>
+                                                                    <td>{List.transfer_setup_created_at !== null ? List.transfer_setup_created_at.substring(0, 10).split('-').reverse().join('-') : List.transfer_setup_created_at}</td>
+                                                                    <td>{List.updated_name}</td>
+                                                                    <td>{List.transfer_setup_updated_at !== null ? List.transfer_setup_updated_at.substring(0, 10).split('-').reverse().join('-') : List.transfer_setup_updated_at}</td>
 
+                                                                    {
+                                                                        cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TRANSFER_SETUP_EDIT) ?
+                                                                            <td>
+                                                                                <Link to={{
+                                                                                    pathname: '/trans-setup',
+                                                                                    pfid: {
+                                                                                        pfid: List.transfer_setup_id
+                                                                                    }
+                                                                                }} className="btn" style={{ paddingLeft: "2px" }}>
+                                                                                    <i className="fa fa-pencil" aria-hidden="true">
+                                                                                    </i>
+                                                                                </Link>
+                                                                            </td>
+                                                                            : null}
+                                                                    {
+                                                                        cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TRANSFER_SETUP_DELETE) ?
+                                                                            <td>
+                                                                                <DeleteModal delete_guid={List.transfer_setup_id}
+                                                                                    name={List.transfer_setup_amount}
+                                                                                    index={index}
+                                                                                    apiname={"SettingsTransferSetupDelete"}
+                                                                                    guidinput={"transfer_setup_id"}
+                                                                                    changeDependency={Parentvaluetomodal}
+                                                                                />
+                                                                            </td>
+                                                                            : null}
+
+
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </CCol>
+                                        </CRow>
+                                    </CCardBody>
+                                </CCard>
+                            </CCol>
+                        </CRow>
+                    </div>
+                    :
+                    <Notification />
+            }
         </>
     )
 }

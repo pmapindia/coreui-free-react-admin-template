@@ -135,39 +135,44 @@ const TranferSetup = (props) => {
 
     return (
         <>
-            <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
-                <CRow>
-                    <CCol xs="12" sm="12" md="12" lg="12">
-                        <CCard style={{ borderRadius: "20px" }}>
-                            <CCardBody>
-                                <h4>Transfer Setup</h4>
-                                <hr className="bgcolor" style={{ height: "2px" }} />
-                                <CForm onSubmit={(e) => OnSubmitSetup(e)}>
-                                    <CRow>
-                                        <CCol xs="12" sm="3" md="3" lg="3">
-                                            <CFormGroup>
-                                                <CLabel>Amount</CLabel><span className="red">*</span>
-                                                <CInput type='text' placeholder='Enter Amount' required="required"
-                                                    name='transfer_setup_amount'
-                                                    value={transfer_setup_amount}
-                                                    onChange={(e) => OnInputChange(e)}
-                                                />
-                                            </CFormGroup>
-                                        </CCol>
-                                        <CCol xs="12" sm="3" md="3" lg="3" className="mt-2">
-                                            <div className="bgcolor mt-3" style={{ borderRadius: "5px" }}>
-                                                <CButton type="submit" style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} disabled={disablebutton}>Save</CButton>
-                                                <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
-                                            </div>
-                                            {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
-                                        </CCol>
-                                    </CRow>
-                                </CForm>
-                            </CCardBody>
-                        </CCard>
-                    </CCol>
-                </CRow>
-            </div>
+            {
+                cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TRANSFER_SETUP_ADD) ?
+                    <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
+                        <CRow>
+                            <CCol xs="12" sm="12" md="12" lg="12">
+                                <CCard style={{ borderRadius: "20px" }}>
+                                    <CCardBody>
+                                        <h4>Transfer Setup</h4>
+                                        <hr className="bgcolor" style={{ height: "2px" }} />
+                                        <CForm onSubmit={(e) => OnSubmitSetup(e)}>
+                                            <CRow>
+                                                <CCol xs="12" sm="3" md="3" lg="3">
+                                                    <CFormGroup>
+                                                        <CLabel>Amount</CLabel><span className="red">*</span>
+                                                        <CInput type='text' placeholder='Enter Amount' required="required"
+                                                            name='transfer_setup_amount'
+                                                            value={transfer_setup_amount}
+                                                            onChange={(e) => OnInputChange(e)}
+                                                        />
+                                                    </CFormGroup>
+                                                </CCol>
+                                                <CCol xs="12" sm="3" md="3" lg="3" className="mt-2">
+                                                    <div className="bgcolor mt-3" style={{ borderRadius: "5px" }}>
+                                                        <CButton type="submit" style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} disabled={disablebutton}>Save</CButton>
+                                                        <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
+                                                    </div>
+                                                    {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
+                                                </CCol>
+                                            </CRow>
+                                        </CForm>
+                                    </CCardBody>
+                                </CCard>
+                            </CCol>
+                        </CRow>
+                    </div>
+                    :
+                    <Notification />
+            }
         </>
     )
 }

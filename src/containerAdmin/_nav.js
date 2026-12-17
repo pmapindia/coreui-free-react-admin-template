@@ -81,6 +81,11 @@ const _nav = [
         name: 'Member Sec Goal Workout',
         to: '/memsecworkout',
       },
+      {
+        _tag: 'CSidebarNavItem',
+        name: 'Member Transfer History',
+        to: '/mem-trans-history',
+      },
     ]
   },
 
@@ -393,6 +398,11 @@ const _nav = [
         _tag: 'CSidebarNavItem',
         name: 'Testimonials Add',
         to: '/testim-setup',
+      },
+      {
+        _tag: 'CSidebarNavItem',
+        name: 'Testimonials List',
+        to: '/testim-list',
       },
       // {
       //   _tag: 'CSidebarNavItem',

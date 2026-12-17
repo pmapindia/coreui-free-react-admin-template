@@ -290,119 +290,124 @@ const TestimonialsAdd = (props) => {
 
     return (
         <>
-            <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
-                <CRow>
-                    <CCol xs="12" sm="12" md="12" lg="12">
-                        <CCard style={{ borderRadius: "20px" }}>
-                            <CCardBody>
-                                <h4>Testimonials Setup</h4>
-                                <hr className="bgcolor" style={{ height: "2px" }} />
-                                <CForm onSubmit={(e) => OnSubmitSetup(e)}>
-                                    <CRow>
-
-                                        <CCol xs="12" sm="3" ms="3" lg="3">
-                                            <CFormGroup>
-                                                <CLabel>Select Category</CLabel><span className="red">*</span>
-                                                <Select value={CategoryDropdowns.filter(function (option) {
-                                                    return option.value === testim_category_id;
-                                                })}
-                                                    options={CategoryDropdowns}
-                                                    onChange={(e) => onChangeCategorydropdown(e, "testim_category_id")} >
-                                                </Select>
-                                            </CFormGroup>
-                                        </CCol>
-
-                                        <CCol xs="12" sm="3" md="3" lg="3">
-                                            <CFormGroup>
-                                                <CLabel>Name</CLabel><span className="red">*</span>
-                                                <CInput type='text' placeholder='Enter Name' required="required"
-                                                    name='testim_name'
-                                                    value={testim_name}
-                                                    onChange={(e) => OnInputChange(e)}
-                                                />
-                                            </CFormGroup>
-                                        </CCol>
-
-                                        <CCol xs="12" sm="6" md="6" lg="6">
-                                            <CFormGroup>
-                                                <CLabel>Description</CLabel><span className="red">*</span>
-                                                <CInput type='text' placeholder='Enter Description' required="required"
-                                                    name='testim_description'
-                                                    value={testim_description}
-                                                    onChange={(e) => OnInputChange(e)}
-                                                />
-                                            </CFormGroup>
-                                        </CCol>
-
-                                        <CCol xs="12" sm="3" md="3" lg="3" className="">
-                                            <CFormGroup>
-                                                <CLabel className="">Thumbnail Size 1280 × 720 pixels</CLabel><span className="red">*</span>
-                                                <div className="div" style={{ fontSize: "15px", fontWeight: "" }}>
-                                                    Upload Video Thumbnail
-                                                    <CInput type="file" className="hide-file"
-                                                        name="testim_thumbnail"
-                                                        onChange={(e) => onChangePicture(e)}
-                                                    ></CInput>
-                                                </div>
-                                                {PictureDis ? <div>
-                                                    <br></br>
-                                                    <div className=" table-responsive my-table mt-5">
-                                                        <img className="playerProfilePic_home_tile "
-                                                            src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + testim_thumbnail}
-                                                            style={{ width: "100%", marginTop: "", float: "", paddingRight: "" }}
-                                                        />
-                                                    </div>
-                                                    <CFormGroup>
-                                                        <CButton className="bgcolor white ml-1 mt-1"
-                                                            onClick={() => Removeimagefront("customer_photo")}
-                                                        ><i className="fa fa-close"></i></CButton>
-                                                    </CFormGroup>
-                                                </div> : null}
-                                            </CFormGroup>
-                                        </CCol>
-                                        <CCol xs="12" sm="4" md="4" lg="4" >
+            {
+                cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_TESTIMONIAL_SETUP_ADD) ?
+                    <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
+                        <CRow>
+                            <CCol xs="12" sm="12" md="12" lg="12">
+                                <CCard style={{ borderRadius: "20px" }}>
+                                    <CCardBody>
+                                        <h4>Testimonials Setup</h4>
+                                        <hr className="bgcolor" style={{ height: "2px" }} />
+                                        <CForm onSubmit={(e) => OnSubmitSetup(e)}>
                                             <CRow>
-                                                <CCol xs="12" sm="10" md="10" lg="10" >
+
+                                                <CCol xs="12" sm="3" ms="3" lg="3">
                                                     <CFormGroup>
-                                                        <CLabel>Upload Video</CLabel>
-                                                        <CInput type="file"
-                                                            name="testim_video_filename"
-                                                            onChange={(e) => onChangeFile(e)}
-                                                        ></CInput>
+                                                        <CLabel>Select Category</CLabel><span className="red">*</span>
+                                                        <Select value={CategoryDropdowns.filter(function (option) {
+                                                            return option.value === testim_category_id;
+                                                        })}
+                                                            options={CategoryDropdowns}
+                                                            onChange={(e) => onChangeCategorydropdown(e, "testim_category_id")} >
+                                                        </Select>
                                                     </CFormGroup>
-                                                    {VideoDis ?
-                                                        <video width="300" height="200" controls >
-                                                            <source src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + testim_video_filename} type="video/mp4" />
-                                                        </video>
-                                                        : null}
                                                 </CCol>
-                                                <CCol xs="12" sm="2" md="2" lg="2" className="mt-1">
+
+                                                <CCol xs="12" sm="3" md="3" lg="3">
                                                     <CFormGroup>
-                                                        <CButton type="submit"
-                                                            onClick={(e) => OnSubmitMedia(e)}
-                                                            className="mt-4 bgcolor white" style={{ width: "" }}>Upload</CButton>
+                                                        <CLabel>Name</CLabel><span className="red">*</span>
+                                                        <CInput type='text' placeholder='Enter Name' required="required"
+                                                            name='testim_name'
+                                                            value={testim_name}
+                                                            onChange={(e) => OnInputChange(e)}
+                                                        />
                                                     </CFormGroup>
+                                                </CCol>
+
+                                                <CCol xs="12" sm="6" md="6" lg="6">
+                                                    <CFormGroup>
+                                                        <CLabel>Description</CLabel><span className="red">*</span>
+                                                        <CInput type='text' placeholder='Enter Description' required="required"
+                                                            name='testim_description'
+                                                            value={testim_description}
+                                                            onChange={(e) => OnInputChange(e)}
+                                                        />
+                                                    </CFormGroup>
+                                                </CCol>
+
+                                                <CCol xs="12" sm="3" md="3" lg="3" className="">
+                                                    <CFormGroup>
+                                                        <CLabel className="">Thumbnail Size 1280 × 720 pixels</CLabel><span className="red">*</span>
+                                                        <div className="div" style={{ fontSize: "15px", fontWeight: "" }}>
+                                                            Upload Video Thumbnail
+                                                            <CInput type="file" className="hide-file"
+                                                                name="testim_thumbnail"
+                                                                onChange={(e) => onChangePicture(e)}
+                                                            ></CInput>
+                                                        </div>
+                                                        {PictureDis ? <div>
+                                                            <br></br>
+                                                            <div className=" table-responsive my-table mt-5">
+                                                                <img className="playerProfilePic_home_tile "
+                                                                    src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + testim_thumbnail}
+                                                                    style={{ width: "100%", marginTop: "", float: "", paddingRight: "" }}
+                                                                />
+                                                            </div>
+                                                            <CFormGroup>
+                                                                <CButton className="bgcolor white ml-1 mt-1"
+                                                                    onClick={() => Removeimagefront("customer_photo")}
+                                                                ><i className="fa fa-close"></i></CButton>
+                                                            </CFormGroup>
+                                                        </div> : null}
+                                                    </CFormGroup>
+                                                </CCol>
+                                                <CCol xs="12" sm="4" md="4" lg="4" >
+                                                    <CRow>
+                                                        <CCol xs="12" sm="10" md="10" lg="10" >
+                                                            <CFormGroup>
+                                                                <CLabel>Upload Video</CLabel>
+                                                                <CInput type="file"
+                                                                    name="testim_video_filename"
+                                                                    onChange={(e) => onChangeFile(e)}
+                                                                ></CInput>
+                                                            </CFormGroup>
+                                                            {VideoDis ?
+                                                                <video width="300" height="200" controls >
+                                                                    <source src={process.env.REACT_APP_PHOTOPATH + cookies.unique_code + "/TESTIMONIALS/" + testim_video_filename} type="video/mp4" />
+                                                                </video>
+                                                                : null}
+                                                        </CCol>
+                                                        <CCol xs="12" sm="2" md="2" lg="2" className="mt-1">
+                                                            <CFormGroup>
+                                                                <CButton type="submit"
+                                                                    onClick={(e) => OnSubmitMedia(e)}
+                                                                    className="mt-4 bgcolor white" style={{ width: "" }}>Upload</CButton>
+                                                            </CFormGroup>
+                                                        </CCol>
+                                                    </CRow>
+                                                </CCol>
+
+                                                <CCol xs="12" sm="1" md="1" lg="1" >
+                                                </CCol>
+
+                                                <CCol xs="12" sm="3" md="3" lg="3" className="mt-2">
+                                                    <div className="bgcolor mt-3" style={{ borderRadius: "5px" }}>
+                                                        <CButton type="submit" style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} disabled={disablebutton}>Save</CButton>
+                                                        <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
+                                                    </div>
+                                                    {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
                                                 </CCol>
                                             </CRow>
-                                        </CCol>
-
-                                        <CCol xs="12" sm="1" md="1" lg="1" >
-                                        </CCol>
-
-                                        <CCol xs="12" sm="3" md="3" lg="3" className="mt-2">
-                                            <div className="bgcolor mt-3" style={{ borderRadius: "5px" }}>
-                                                <CButton type="submit" style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} disabled={disablebutton}>Save</CButton>
-                                                <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
-                                            </div>
-                                            {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
-                                        </CCol>
-                                    </CRow>
-                                </CForm>
-                            </CCardBody>
-                        </CCard>
-                    </CCol>
-                </CRow>
-            </div>
+                                        </CForm>
+                                    </CCardBody>
+                                </CCard>
+                            </CCol>
+                        </CRow>
+                    </div>
+                    :
+                    <Notification />
+            }
         </>
     )
 }

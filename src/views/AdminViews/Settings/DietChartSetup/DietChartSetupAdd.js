@@ -8,6 +8,8 @@ import { toast } from 'react-toastify';
 import { useHistory } from 'react-router';
 import Select from 'react-select';
 import { post } from 'axios';
+import * as AppConstants from 'src/views/AdminViews/AppConstants';
+import Notification from '../../Modals/NotificationAltertModal';
 
 const DietChartSetupAdd = (props) => {
 
@@ -175,7 +177,7 @@ const DietChartSetupAdd = (props) => {
                 if (response.data.is_success) {
                     setDietChartSetup(response.data.diet_chart_details)
                 }
-                
+
             }).catch(
                 error => {
                     console.log(error);
@@ -190,80 +192,85 @@ const DietChartSetupAdd = (props) => {
 
     return (
         <>
-            <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
-                <CRow>
-                    <CCol xs="12" sm="12" md="12" lg="12">
-                        <CCard style={{ borderRadius: "20px" }}>
-                            <CCardBody>
-                                {props.location.pfid != null ? <h4>Update Diet Chart Setup</h4>
-                                    :
-                                    <h4> <h4>Add New Diet Chart Setup</h4></h4>
-                                }
-                                <hr className="bgcolor" style={{ height: "2px" }} />
-                                <CForm onSubmit={(e) => OnSubmitDietchartSetup(e)}>
-                                    <CRow>
-                                        <CCol xs="12" sm="3" md="3" lg="3">
-                                            <CFormGroup>
-                                                <CLabel>Primary Goal</CLabel>
-                                                <Select value={PrimaryDropdowns.filter(function (option) {
-                                                    return option.value === dc_primary_goal_id;
-                                                })}
-                                                    options={PrimaryDropdowns}
-                                                    onChange={(e) => onChangePridropdown(e, "dc_primary_goal_id")} >
-                                                </Select>
-                                            </CFormGroup>
-                                        </CCol>
+            {
+                cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_DIETCHART_SETUP) ?
+                    <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "30px" }}>
+                        <CRow>
+                            <CCol xs="12" sm="12" md="12" lg="12">
+                                <CCard style={{ borderRadius: "20px" }}>
+                                    <CCardBody>
+                                        {props.location.pfid != null ? <h4>Update Diet Chart Setup</h4>
+                                            :
+                                            <h4> <h4>Add New Diet Chart Setup</h4></h4>
+                                        }
+                                        <hr className="bgcolor" style={{ height: "2px" }} />
+                                        <CForm onSubmit={(e) => OnSubmitDietchartSetup(e)}>
+                                            <CRow>
+                                                <CCol xs="12" sm="3" md="3" lg="3">
+                                                    <CFormGroup>
+                                                        <CLabel>Primary Goal</CLabel>
+                                                        <Select value={PrimaryDropdowns.filter(function (option) {
+                                                            return option.value === dc_primary_goal_id;
+                                                        })}
+                                                            options={PrimaryDropdowns}
+                                                            onChange={(e) => onChangePridropdown(e, "dc_primary_goal_id")} >
+                                                        </Select>
+                                                    </CFormGroup>
+                                                </CCol>
 
-                                        <CCol xs="12" sm="3" md="3" lg="3">
-                                            <CFormGroup>
-                                                <CLabel>Secondary Goal</CLabel>
-                                                <Select value={SecondaryDropdowns.filter(function (option) {
-                                                    return option.value === dc_secondary_goal_id;
-                                                })}
-                                                    options={SecondaryDropdowns}
-                                                    onChange={(e) => onChangeSecdropdown(e, "dc_secondary_goal_id")} >
-                                                </Select>
-                                            </CFormGroup>
-                                        </CCol>
+                                                <CCol xs="12" sm="3" md="3" lg="3">
+                                                    <CFormGroup>
+                                                        <CLabel>Secondary Goal</CLabel>
+                                                        <Select value={SecondaryDropdowns.filter(function (option) {
+                                                            return option.value === dc_secondary_goal_id;
+                                                        })}
+                                                            options={SecondaryDropdowns}
+                                                            onChange={(e) => onChangeSecdropdown(e, "dc_secondary_goal_id")} >
+                                                        </Select>
+                                                    </CFormGroup>
+                                                </CCol>
 
-                                        <CCol xs="12" sm="3" md="3" lg="3">
-                                            <CFormGroup>
-                                                <CLabel>Heading Name</CLabel><span className="red">*</span>
-                                                <CInput type='text' placeholder='Heading Name' required="required"
-                                                    name='dc_heading_name'
-                                                    value={dc_heading_name}
-                                                    onChange={(e) => OnInputChange(e)}
-                                                />
-                                            </CFormGroup>
-                                        </CCol>
-                                        <CCol xs="12" sm="3" md="3" lg="3">
-                                            <CFormGroup>
-                                                <CLabel>Description</CLabel><span className="red">*</span>
-                                                <CInput type='text' placeholder='Heading Description' required="required"
-                                                    name='dc_description'
-                                                    value={dc_description}
-                                                    onChange={(e) => OnInputChange(e)}
-                                                />
-                                            </CFormGroup>
-                                        </CCol>
-                                    </CRow>
-                                    <hr className="bgcolor" style={{ height: "1px" }} />
-                                    <CRow>
-                                        <CCol xs="12" sm="8" md="8" lg="9"></CCol>
-                                        <CCol xs="12" sm="4" md="4" lg="3">
-                                            <div className="bgcolor mb-1" style={{ borderRadius: "5px" }}>
-                                                <CButton type="submit" disabled={disablebutton} style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} >Submit</CButton>
-                                                <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
-                                            </div>
-                                            {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
-                                        </CCol>
-                                    </CRow>
-                                </CForm>
-                            </CCardBody>
-                        </CCard>
-                    </CCol>
-                </CRow>
-            </div>
+                                                <CCol xs="12" sm="3" md="3" lg="3">
+                                                    <CFormGroup>
+                                                        <CLabel>Heading Name</CLabel><span className="red">*</span>
+                                                        <CInput type='text' placeholder='Heading Name' required="required"
+                                                            name='dc_heading_name'
+                                                            value={dc_heading_name}
+                                                            onChange={(e) => OnInputChange(e)}
+                                                        />
+                                                    </CFormGroup>
+                                                </CCol>
+                                                <CCol xs="12" sm="3" md="3" lg="3">
+                                                    <CFormGroup>
+                                                        <CLabel>Description</CLabel><span className="red">*</span>
+                                                        <CInput type='text' placeholder='Heading Description' required="required"
+                                                            name='dc_description'
+                                                            value={dc_description}
+                                                            onChange={(e) => OnInputChange(e)}
+                                                        />
+                                                    </CFormGroup>
+                                                </CCol>
+                                            </CRow>
+                                            <hr className="bgcolor" style={{ height: "1px" }} />
+                                            <CRow>
+                                                <CCol xs="12" sm="8" md="8" lg="9"></CCol>
+                                                <CCol xs="12" sm="4" md="4" lg="3">
+                                                    <div className="bgcolor mb-1" style={{ borderRadius: "5px" }}>
+                                                        <CButton type="submit" disabled={disablebutton} style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} >Submit</CButton>
+                                                        <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
+                                                    </div>
+                                                    {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
+                                                </CCol>
+                                            </CRow>
+                                        </CForm>
+                                    </CCardBody>
+                                </CCard>
+                            </CCol>
+                        </CRow>
+                    </div>
+                    :
+                    <Notification />
+            }
         </>
     )
 }

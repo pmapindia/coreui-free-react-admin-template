@@ -29,6 +29,7 @@ import AddNewPackegeModal from './Modals/AddNewPackegeModal';
 import MemPriGoalWorkOutListModal from './Modals/MemPriGoalWorkOutListModal';
 import MemSecGoalWorkOutListModal from './Modals/MemSecGoalWorkOutListModal';
 import DietChartForMember from './Modals/DietChartForMember';
+import MemTransferModal from './Modals/MemTransferModal';
 
 const MemberDetails = () => {
     const location = useLocation();
@@ -598,10 +599,14 @@ const MemberDetails = () => {
                         <CCard style={{ borderRadius: "20px" }}>
                             <CCardBody>
                                 <CRow>
-                                    <CCol xs="12" sm="6" ms="6" lg="6">
+                                    <CCol xs="12" sm="5" ms="5" lg="4">
                                         <h4>Member Details</h4>
                                     </CCol>
-
+                                    <CCol xs="12" sm="1" ms="1" lg="2">
+                                        <MemTransferModal
+                                            memid={memid}
+                                        />
+                                    </CCol>
                                     <CCol xs="12" sm="2" ms="2" lg="2">
                                         <AddNewPackegeModal
                                             memid={memid}
@@ -778,7 +783,7 @@ const MemberDetails = () => {
                                                     </CCol>
                                                     {/* <CCol xs="12" sm="2" md="2" lg="2"></CCol> */}
                                                     <CCol xs="12" sm="2" md="2" lg="2">
-                                                        <DietChartForMember mem_id={MemberDetails.member_id}/>
+                                                        <DietChartForMember mem_id={MemberDetails.member_id} />
                                                     </CCol>
                                                     <CCol xs="12" sm="1" md="1" lg="1">
                                                         <span style={{ float: "right", padding: "0px", margin: "0px" }}>

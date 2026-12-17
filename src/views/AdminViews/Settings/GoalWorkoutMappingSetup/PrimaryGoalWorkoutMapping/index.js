@@ -224,138 +224,143 @@ const PrimaryGoalWorkoutMapping = (props) => {
 
     return (
         <>
-            <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "20px" }}>
+            {
+                cookies.allowed_features.includes(AppConstants.ALLOWED_FEATURE_MEM_PRIMARY_GOAL_WORKOUT_MAPPING) ?
+                    <div style={{ paddingRight: "30px", paddingLeft: "30px", paddingTop: "20px" }}>
 
-                <CRow>
-                    <CCol xs="12" sm="12" ms="12" lg="12">
-                        <CCard style={{ borderRadius: "20px" }}>
-                            <CCardBody>
-                                <h5>Primary Goal Workout Mapping</h5>
-                                <hr className="bgcolor" style={{ height: "1px" }} />
-                                <CRow>
-                                    <CCol xs="12" sm="3" md="3" lg="3">
-                                        <CFormGroup>
-                                            <CLabel>Select Primary Goal</CLabel><span className="red">*</span>
-                                            <Select value={PrimaryDropdowns.filter(function (option) {
-                                                return option.value === goal_wc_map_primary_goal_id;
-                                            })}
-                                                options={PrimaryDropdowns}
-                                                onChange={(e) => onChangePridropdown(e, "goal_wc_map_primary_goal_id")} >
-                                            </Select>
-                                        </CFormGroup>
-                                    </CCol>
-                                    <CCol xs="12" sm="3" md="3" lg="3">
-                                        <CFormGroup>
-                                            <CLabel>Select Week</CLabel><span className="red">*</span>
-                                            <CSelect custom name='goal_wc_map_week_name'
-                                                onChange={(e) => OnInputChange(e)}>
-                                                <option>Select Week</option>
-                                                <option selected={goal_wc_map_week_name === "SUN"} value="SUN">Sunday</option>
-                                                <option selected={goal_wc_map_week_name === "MON"} value="MON">Monday</option>
-                                                <option selected={goal_wc_map_week_name === "TUE"} value="TUE">Tuesday</option>
-                                                <option selected={goal_wc_map_week_name === "WED"} value="WED">Wednesday</option>
-                                                <option selected={goal_wc_map_week_name === "THU"} value="THU">Thursday</option>
-                                                <option selected={goal_wc_map_week_name === "FRI"} value="FRI">Friday</option>
-                                                <option selected={goal_wc_map_week_name === "SAT"} value="SAT">Saturday</option>
-                                            </CSelect>
-                                        </CFormGroup>
-                                    </CCol>
-                                    <CCol xs="12" sm="3" md="3" lg="3">
-                                        <CFormGroup>
-                                            <CLabel>Select Workout</CLabel><span className="red">*</span>
-                                            <Select value={WorkoutSetupList.filter(function (option) {
-                                                return option.value === goal_wc_map_wc_id;
-                                            })}
-                                                options={WorkoutSetupList}
-                                                onChange={(e) => onChangeWOdropdown(e, "goal_wc_map_wc_id")} >
-                                            </Select>
-                                        </CFormGroup>
-                                    </CCol>
-                                    <CCol xs="12" sm="3" md="3" lg="3" className='mt-4'>
-                                        <div className="bgcolor mt-1" style={{ borderRadius: "5px" }}>
-                                            <CButton type="submit"
-                                                onClick={(e) => OnSubmitMapping(e)}
-                                                disabled={disablebutton} style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} >Submit</CButton>
-                                            <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
-                                        </div>
-                                        {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
-                                    </CCol>
-                                </CRow>
-                            </CCardBody>
-                        </CCard>
-                    </CCol>
-                </CRow>
-                <CRow>
-                    <CCol xs="12" sm="12" ms="12" lg="12">
-                        <CCard style={{ borderRadius: "20px" }}>
-                            <CCardBody>
-                                <CRow className='overflow-hidden'>
-                                    <CCol xs="12" sm="9" md="9" lg="9">
-                                        <h5>Primary Goal Workout Mapping List</h5>
-                                    </CCol>
-                                    <CCol xs="12" sm="3" md="3" lg="3" className="">
-                                        <CFormGroup>
-                                            <div class="inner-addon right-addon">
-                                                <i class="fa fa-search"></i>
-                                                <CInput type="text" style={{ borderRadius: "20px" }}
-                                                    placeholder="Search Here..."
-                                                    name="search_text"
-                                                    value={search_text}
-                                                    onChange={(e) => OnInputChangeSearch(e)}
-                                                >
-                                                </CInput>
-                                            </div>
-                                        </CFormGroup>
-                                    </CCol>
-                                </CRow>
-                                <hr className="bgcolor" style={{ height: "1px",padding:"0px",margin:"0px" }} />
-                                <CRow>
-                                    <CCol xs="12" sm="12" md="12" lg="12">
-                                        <div className=" my-table table-responsive width100 mt-1">
-                                            <table className="table table-bordered-less table-sm width100">
-                                                <thead>
-                                                    <tr>
-                                                        <th>#</th>
-                                                        <th>Primary Goal Name</th>
-                                                        <th>Week</th>
-                                                        <th>Workout Name</th>
-                                                        <th>Edit</th>
-                                                        <th>Delete</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {WorkoutMapList.map((List, index) => (
-                                                        <tr key={index}>
-                                                            <td>{index + 1}</td>
-                                                            <td>{List.primary_goal_name}</td>
-                                                            <td>{List.goal_wc_map_week_name}</td>
-                                                            <td>{List.wo_name}</td>
-                                                            <td>
-                                                                <CButton className="btn btn-sm" onClick={() => MappingSetupDetailsByID(List.goal_wc_map_id)}>
-                                                                    <i className="fa fa-pencil" aria-hidden="true"></i>
-                                                                </CButton>
-                                                            </td>
-                                                            <td>
-                                                                <DeleteModal delete_guid={List.goal_wc_map_id}
-                                                                    name={List.primary_goal_name}
-                                                                    index={index}
-                                                                    apiname={"GoalWorkoutMappingSetupDelete"}
-                                                                    guidinput={"goal_wc_map_id"}
-                                                                    changeDependency={Parentvaluetomodal}
-                                                                />
-                                                            </td>
-                                                        </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </CCol>
-                                </CRow>
-                            </CCardBody>
-                        </CCard>
-                    </CCol>
-                </CRow>
-            </div>
+                        <CRow>
+                            <CCol xs="12" sm="12" ms="12" lg="12">
+                                <CCard style={{ borderRadius: "20px" }}>
+                                    <CCardBody>
+                                        <h5>Primary Goal Workout Mapping</h5>
+                                        <hr className="bgcolor" style={{ height: "1px" }} />
+                                        <CRow>
+                                            <CCol xs="12" sm="3" md="3" lg="3">
+                                                <CFormGroup>
+                                                    <CLabel>Select Primary Goal</CLabel><span className="red">*</span>
+                                                    <Select value={PrimaryDropdowns.filter(function (option) {
+                                                        return option.value === goal_wc_map_primary_goal_id;
+                                                    })}
+                                                        options={PrimaryDropdowns}
+                                                        onChange={(e) => onChangePridropdown(e, "goal_wc_map_primary_goal_id")} >
+                                                    </Select>
+                                                </CFormGroup>
+                                            </CCol>
+                                            <CCol xs="12" sm="3" md="3" lg="3">
+                                                <CFormGroup>
+                                                    <CLabel>Select Week</CLabel><span className="red">*</span>
+                                                    <CSelect custom name='goal_wc_map_week_name'
+                                                        onChange={(e) => OnInputChange(e)}>
+                                                        <option>Select Week</option>
+                                                        <option selected={goal_wc_map_week_name === "SUN"} value="SUN">Sunday</option>
+                                                        <option selected={goal_wc_map_week_name === "MON"} value="MON">Monday</option>
+                                                        <option selected={goal_wc_map_week_name === "TUE"} value="TUE">Tuesday</option>
+                                                        <option selected={goal_wc_map_week_name === "WED"} value="WED">Wednesday</option>
+                                                        <option selected={goal_wc_map_week_name === "THU"} value="THU">Thursday</option>
+                                                        <option selected={goal_wc_map_week_name === "FRI"} value="FRI">Friday</option>
+                                                        <option selected={goal_wc_map_week_name === "SAT"} value="SAT">Saturday</option>
+                                                    </CSelect>
+                                                </CFormGroup>
+                                            </CCol>
+                                            <CCol xs="12" sm="3" md="3" lg="3">
+                                                <CFormGroup>
+                                                    <CLabel>Select Workout</CLabel><span className="red">*</span>
+                                                    <Select value={WorkoutSetupList.filter(function (option) {
+                                                        return option.value === goal_wc_map_wc_id;
+                                                    })}
+                                                        options={WorkoutSetupList}
+                                                        onChange={(e) => onChangeWOdropdown(e, "goal_wc_map_wc_id")} >
+                                                    </Select>
+                                                </CFormGroup>
+                                            </CCol>
+                                            <CCol xs="12" sm="3" md="3" lg="3" className='mt-4'>
+                                                <div className="bgcolor mt-1" style={{ borderRadius: "5px" }}>
+                                                    <CButton type="submit"
+                                                        onClick={(e) => OnSubmitMapping(e)}
+                                                        disabled={disablebutton} style={{ width: "100%", color: "white", fontWeight: "50%", fontSize: "15px" }} >Submit</CButton>
+                                                    <img id="img_gif_loading_btn" src={process.env.PUBLIC_URL + '/avatars/gif_loading.gif'} style={{ width: "20px", marginTop: "-26px", float: "right", marginRight: "10px", display: "none" }} />
+                                                </div>
+                                                {warnings.warning && <p style={{ color: "red" }}>{warnings.warning}</p>}
+                                            </CCol>
+                                        </CRow>
+                                    </CCardBody>
+                                </CCard>
+                            </CCol>
+                        </CRow>
+                        <CRow>
+                            <CCol xs="12" sm="12" ms="12" lg="12">
+                                <CCard style={{ borderRadius: "20px" }}>
+                                    <CCardBody>
+                                        <CRow className='overflow-hidden'>
+                                            <CCol xs="12" sm="9" md="9" lg="9">
+                                                <h5>Primary Goal Workout Mapping List</h5>
+                                            </CCol>
+                                            <CCol xs="12" sm="3" md="3" lg="3" className="">
+                                                <CFormGroup>
+                                                    <div class="inner-addon right-addon">
+                                                        <i class="fa fa-search"></i>
+                                                        <CInput type="text" style={{ borderRadius: "20px" }}
+                                                            placeholder="Search Here..."
+                                                            name="search_text"
+                                                            value={search_text}
+                                                            onChange={(e) => OnInputChangeSearch(e)}
+                                                        >
+                                                        </CInput>
+                                                    </div>
+                                                </CFormGroup>
+                                            </CCol>
+                                        </CRow>
+                                        <hr className="bgcolor" style={{ height: "1px", padding: "0px", margin: "0px" }} />
+                                        <CRow>
+                                            <CCol xs="12" sm="12" md="12" lg="12">
+                                                <div className=" my-table table-responsive width100 mt-1">
+                                                    <table className="table table-bordered-less table-sm width100">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Primary Goal Name</th>
+                                                                <th>Week</th>
+                                                                <th>Workout Name</th>
+                                                                <th>Edit</th>
+                                                                <th>Delete</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {WorkoutMapList.map((List, index) => (
+                                                                <tr key={index}>
+                                                                    <td>{index + 1}</td>
+                                                                    <td>{List.primary_goal_name}</td>
+                                                                    <td>{List.goal_wc_map_week_name}</td>
+                                                                    <td>{List.wo_name}</td>
+                                                                    <td>
+                                                                        <CButton className="btn btn-sm" onClick={() => MappingSetupDetailsByID(List.goal_wc_map_id)}>
+                                                                            <i className="fa fa-pencil" aria-hidden="true"></i>
+                                                                        </CButton>
+                                                                    </td>
+                                                                    <td>
+                                                                        <DeleteModal delete_guid={List.goal_wc_map_id}
+                                                                            name={List.primary_goal_name}
+                                                                            index={index}
+                                                                            apiname={"GoalWorkoutMappingSetupDelete"}
+                                                                            guidinput={"goal_wc_map_id"}
+                                                                            changeDependency={Parentvaluetomodal}
+                                                                        />
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </CCol>
+                                        </CRow>
+                                    </CCardBody>
+                                </CCard>
+                            </CCol>
+                        </CRow>
+                    </div>
+                    :
+                    <Notification />
+            }
         </>
     )
 }

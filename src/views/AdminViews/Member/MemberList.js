@@ -26,6 +26,7 @@ import SendMessageModal from './MemberUpdateModals/SendMessageModal';
 import RenewMembershipValidation from '../Modals/RenewMembershipValidation';
 import * as AppConstants from '../AppConstants';
 import Notification from '../Modals/NotificationAltertModal';
+import MemTransferModal from './Modals/MemTransferModal';
 
 const MemberList = (props) => {
 
@@ -652,6 +653,7 @@ const MemberList = (props) => {
                                                             <th>Details</th>
                                                             : null
                                                         }
+                                                        <th>To Transfer</th>
                                                     </thead>
                                                     <tbody>
                                                         {MemberLists.map((item, index) => (
@@ -724,6 +726,9 @@ const MemberList = (props) => {
                                                                         </Link>
                                                                     </td>
                                                                     : null}
+                                                                <td>
+                                                                    <MemTransferModal memid={item.member_id}/>
+                                                                </td>
                                                             </tr>
                                                         ))}
                                                     </tbody>
